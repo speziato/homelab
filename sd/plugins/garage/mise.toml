@@ -6,25 +6,15 @@ run = """
 #!/usr/bin/env bash
 set -euo pipefail
 
-HELM_REPO_URL="https://git.deuxfleurs.fr/Deuxfleurs/garage"
-# renovate: datasource=git-tags depName=garage packageName=https://git.deuxfleurs.fr/Deuxfleurs/garage
-HELM_CHART_GIT_TAG="v2.5.0"
-HELM_REPO_NAME="garage"
-HELM_CHART_NAME="garage"
-HELM_RELEASE_NAME="garage"
+HELM_REPO_URL="oci://git.deuxfleurs.fr/deuxfleurs/charts/garage"
+# renovate: datasource=docker depName=git.deuxfleurs.fr/deuxfleurs/charts/garage
+HELM_CHART_VERSION="0.10.7"
 NAMESPACE="garage"
+HELM_RELEASE_NAME="garage"
+# Helm chart repo: https://git.deuxfleurs.fr/Deuxfleurs/garage/src/branch/main-v2/script/helm/garage
 
-# Garage does not provide an helm repo, so we need to git clone it
-# we do it smart: sparse, no history, only checkout the "script/helm" folder
-tmpDir=$(mktemp -d)
-git clone --no-checkout --sparse --depth=1 --branch=${HELM_CHART_GIT_TAG} --filter=blob:none ${HELM_REPO_URL} $tmpDir 2> /dev/null
-pushd $tmpDir > /dev/null
-git sparse-checkout set --sparse-index --cone script/helm 2> /dev/null
-git checkout 2> /dev/null
-popd > /dev/null
 rm -rf vendor
-helm template ${HELM_RELEASE_NAME} ${tmpDir}/script/helm/garage --values MAINTENANCE.values.yaml --namespace ${NAMESPACE} > deploy.maintenance.yaml
-rm -rf $tmpDir
+helm template ${HELM_RELEASE_NAME} ${HELM_REPO_URL}:${HELM_CHART_VERSION} --namespace ${NAMESPACE} --no-hooks --values MAINTENANCE.values.yaml > deploy.maintenance.yaml
 kubectl slice -f deploy.maintenance.yaml -o vendor -q
 rm vendor/secret-garage-rpc-secret.yaml
 rm deploy.maintenance.yaml

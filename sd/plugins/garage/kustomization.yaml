@@ -1,8 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- additional
+- resources/ingress-admin.yaml
 - resources/ns.yaml
+- resources/service-admin.yaml
 - vendor/clusterrole-manage-crds-garage-garage.yaml
 - vendor/clusterrolebinding-allow-crds-for-garage-garage.yaml
 - vendor/configmap-garage-config.yaml
