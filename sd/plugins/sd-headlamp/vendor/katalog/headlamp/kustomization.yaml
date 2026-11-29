@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+images:
+- name: registry.sighup.io/fury/sd-ui
+  newTag: v1.0.0
+kind: Kustomization
+labels:
+- pairs:
+    app.kubernetes.io/instance: headlamp
+    app.kubernetes.io/name: headlamp
+namespace: headlamp
+resources:
+- namespace.yaml
+- serviceaccount.yaml
+- service.yaml
+- deployment.yaml

@@ -1,0 +1,20 @@
+# Copyright (c) 2017-present SIGHUP s.r.l All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
+# Gives permissions on the whole cluster to the Headlamp ServiceAccount. Headlamp sends the
+# token of the user to the API server, so this binding applies when a user logs in with the
+# token of this ServiceAccount. Replace cluster-admin with a read only ClusterRole (for
+# example the default `view`) to limit what that token can do.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: headlamp-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: headlamp
+    namespace: headlamp

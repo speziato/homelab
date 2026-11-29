@@ -1,0 +1,11 @@
+[env]
+PLUGIN_NAME="sd-headlamp"
+
+[tasks._maintenance]
+run = """
+SD_UTILITIES_MODULE_VERSION="v1.0.0"
+TARGET_FOLDER="vendor"
+
+rm -rf "${TARGET_FOLDER}"
+kustomize localize "https://github.com/sighupio/module-utilities//katalog/headlamp?ref=${SD_UTILITIES_MODULE_VERSION}" "${TARGET_FOLDER}" --no-verify
+"""
