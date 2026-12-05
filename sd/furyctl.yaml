@@ -150,6 +150,12 @@ spec:
         - path: ./patches/monitoring/namespace.yaml
         - path: ./patches/monitoring/no-etcd-pki.yaml
         - path: ./patches/monitoring/grafana-sizing.yaml
+        - path: ./patches/monitoring/enable-hwmon.yaml
+          target:
+            group: apps
+            version: v1
+            kind: DaemonSet
+            name: node-exporter
         - patch: |
             apiVersion: monitoring.coreos.com/v1
             kind: ServiceMonitor
@@ -200,3 +206,7 @@ spec:
         folder: ./plugins/talos-apid-tailscale
       - name: sd-headlamp
         folder: ./plugins/sd-headlamp
+      - name: hwmon-dashboard
+        folder: ./plugins/hwmon-dashboard
+      # - name: opentofu-state
+      #   folder: ./plugins/opentofu-state

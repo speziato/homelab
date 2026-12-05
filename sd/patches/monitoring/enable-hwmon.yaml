@@ -1,0 +1,8 @@
+- op: test
+  path: /spec/template/spec/containers/0/name
+  value: node-exporter
+- op: test
+  path: /spec/template/spec/containers/0/args/6
+  value: --no-collector.hwmon
+- op: remove
+  path: /spec/template/spec/containers/0/args/6
