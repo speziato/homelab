@@ -1,0 +1,8 @@
+# kustomizeconfig.yaml
+images:
+- group: postgresql.cnpg.io
+  kind: Cluster
+  path: spec/imageName
+- group: postgresql.cnpg.io
+  kind: Cluster
+  path: spec/postgresql/extensions/image/reference

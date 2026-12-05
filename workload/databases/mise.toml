@@ -1,0 +1,72 @@
+[env]
+NS = "databases"   # fallback if a rendered Cluster has no namespace
+# One line per CNPG Cluster: "<namespace> <cluster> <database>"
+# initdb.database defaults to "app" in CNPG when unset
+CLUSTERS_QUERY = 'select(.kind == "Cluster" and (.apiVersion | test("^postgresql\\.cnpg\\.io/"))) | (.metadata.namespace // strenv(NS)) + " " + .metadata.name + " " + (.spec.bootstrap.initdb.database // "app")'
+
+[tasks.diff]
+description = "Show what would change across all databases"
+run = '''
+#!/usr/bin/env bash
+
+set -euo pipefail
+out=$(kustomize build .)
+# kubectl diff exits 1 when there are differences, >1 on real errors
+printf '%s\n' "$out" | kubectl diff -f - || [ $? -eq 1 ]
+'''
+
+[tasks."db:extensions"]
+description = "Per Cluster: update vchord if it lags the image, then reindex (ONLY=<cluster> to target one)"
+run = '''
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -z "${MANIFEST:-}" ]; then
+  MANIFEST=$(mktemp); trap 'rm -f "$MANIFEST"' EXIT
+  kustomize build . > "$MANIFEST"
+fi
+
+# fd 3 so kubectl exec inside the loop can't swallow the loop's stdin
+while read -r -u 3 ns name db; do
+  [ -z "${ONLY:-}" ] || [ "$ONLY" = "$name" ] || continue
+  q() { kubectl cnpg psql -n "$ns" "$name" -- -d "$db" -X -At "$@"; }
+
+  IFS='|' read -r installed default < <(
+    q -c "SELECT installed_version, default_version FROM pg_available_extensions WHERE name = 'vchord'"
+  ) || true
+
+  if [ -z "${installed:-}" ]; then echo "[$ns/$name] vchord not installed, skipping"; continue; fi
+  if [ "$installed" = "$default" ]; then echo "[$ns/$name] vchord up to date ($installed)"; continue; fi
+
+  echo "[$ns/$name] vchord $installed -> $default"
+  q -c "ALTER EXTENSION vchord UPDATE"
+
+  mapfile -t idx < <(q -c "SELECT indexname FROM pg_indexes WHERE indexdef ILIKE '%vchordrq%' ORDER BY 1")
+  for i in "${idx[@]}"; do
+    echo "[$ns/$name] reindexing $i"
+    q -c "REINDEX INDEX \"$i\""
+  done
+done 3< <(yq "$CLUSTERS_QUERY" "$MANIFEST")
+'''
+
+[tasks.deploy]
+description = "Apply everything, wait for each cluster, then run DB extension updates"
+run = '''
+#!/usr/bin/env bash
+
+set -euo pipefail
+MANIFEST=$(mktemp); trap 'rm -f "$MANIFEST"' EXIT
+kustomize build . > "$MANIFEST"
+
+kubectl apply -f "$MANIFEST"
+sleep 10   # give the operator time to notice spec changes
+
+while read -r -u 3 ns name db; do
+  [ -z "${ONLY:-}" ] || [ "$ONLY" = "$name" ] || continue
+  echo "[$ns/$name] waiting for cluster"
+  kubectl wait cluster/"$name" -n "$ns" --for=condition=Ready --timeout=15m
+done 3< <(yq "$CLUSTERS_QUERY" "$MANIFEST")
+
+MANIFEST="$MANIFEST" mise run db:extensions
+'''

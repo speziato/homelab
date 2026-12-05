@@ -6,10 +6,16 @@ resources:
 - resources/objectstore-postgresql.yaml
 - resources/immich
 # - resources/psono
-
+configurations:
+  - kustomizeconfig.yaml
 secretGenerator:
   - name: postgresql-object-store-backup-credentials
     envs:
       - secrets/barman-object-store-credentials.env
     options:
       disableNameSuffixHash: true
+images:
+  - name: ghcr.io/cloudnative-pg/postgresql
+    newTag: 18-standard-trixie
+  - name: ghcr.io/tensorchord/vchord-scratch
+    newTag: pg18-v1.1.1
