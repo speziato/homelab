@@ -19,9 +19,7 @@ resources:
 - resources/vendor/deployment-operator.yaml
 - resources/vendor/ingressclass-tailscale.yaml
 - resources/vendor/role-operator.yaml
-- resources/vendor/role-proxies.yaml
 - resources/vendor/rolebinding-operator.yaml
-- resources/vendor/rolebinding-proxies.yaml
 - resources/vendor/serviceaccount-kube-apiserver-auth-proxy.yaml
 - resources/vendor/serviceaccount-operator.yaml
 - resources/vendor/serviceaccount-proxies.yaml
