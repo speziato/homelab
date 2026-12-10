@@ -25,7 +25,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: renovate-operator
-          image: ghcr.io/mogenius/renovate-operator:7.0.0
+          image: ghcr.io/mogenius/renovate-operator:7.2.0
           imagePullPolicy: IfNotPresent
           args:
             - "--zap-log-level=info"
@@ -61,6 +61,8 @@ spec:
               value: "false"
             - name: JOB_TTL_SECONDS_AFTER_FINISHED
               value: "604800"
+            - name: OPENSHIFT
+              value: "false"
             - name: IMAGE_PULL_SECRETS
               value: "[]"
             - name: SERVER_PORT
