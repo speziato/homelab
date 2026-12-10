@@ -27,6 +27,7 @@ yq = "4.54.2"
 "github:patrickdappollonio/kubectl-slice" = "1.4.2"
 "github:cloudnative-pg/cloudnative-pg" = { version = "1.30.1", asset_pattern = "kubectl-cnpg_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='x86_64') }}.tar.gz" }
 "github:AGWA/git-crypt" = { version = "0.8.0", os = "linux" }
+gh = "2.92.0"
 
 [tasks."config:talos"]
 dir ="{{ config_root }}/talos"
@@ -87,4 +88,68 @@ podman run --rm \
   -p 8080:8080 \
   -v "{{config_root}}/renovate/reports:/logs:ro" \
   ghcr.io/acaylor/renovate-reporter:v0.2.0
+"""
+
+[tasks."pr:review"]
+shell = "bash"
+output = "interleave"
+description = "Fetch, pick an open PR from a menu and check it out"
+run = '''
+{% raw %}
+#!/usr/bin/env bash
+set -euo pipefail
+
+git fetch --all --prune
+
+mapfile -t prs < <(
+  gh pr list --state open --limit 50 \
+    --json number,title,headRefName \
+    --jq '.[] | "\(.number)\t\(.title)  [\(.headRefName)]"'
+)
+
+if [[ "${#prs[@]}" -eq 0 ]]; then
+  echo "No open PRs."
+  exit 0
+fi
+
+if command -v fzf >/dev/null 2>&1; then
+  choice=$(printf '%s\n' "${prs[@]}" | fzf --prompt="PR> " --height=40% --reverse) || exit 0
+else
+  PS3="PR to check out: "
+  select choice in "${prs[@]}"; do
+    [[ -n ${choice:-} ]] && break
+  done
+fi
+
+number=${choice%%$'\t'*}
+gh pr checkout "$number"
+{% endraw %}
+'''
+
+[tasks."pr:merge"]
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+
+branch=$(git branch --show-current)
+default=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
+
+if [[ -z $branch || $branch == "$default" ]]; then
+  echo "Check out a PR branch first (see: mise run pr:review)." >&2
+  exit 1
+fi
+
+git pull --rebase --autostash origin main
+git push --force-with-lease
+echo "waiting to make sure GH picks up the changes..."
+sleep 2
+gh pr view --json number,title,url --jq '"PR #\\(.number): \\(.title)\\n\\(.url)"'
+
+gh pr review --approve
+gh pr merge --squash --delete-branch   # removes the remote branch
+
+git checkout "$default"
+git pull --ff-only
+git fetch --prune
+git branch -D "$branch" 2>/dev/null || true               # no-op if gh already removed it
 """
