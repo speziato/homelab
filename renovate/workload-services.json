@@ -7,7 +7,8 @@
   "packageRules": [
     {
       "matchManagers": [
-        "kustomize"
+        "kustomize",
+        "kubernetes"
       ],
       "matchPackageNames": [
         "ghcr.io/cloudnative-pg/postgresql"
