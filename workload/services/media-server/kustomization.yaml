@@ -39,7 +39,7 @@ images:
     newTag: 12.4@sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e
   - name: lidarr
     newName: ghcr.io/home-operations/lidarr
-    newTag: 3.2.1@sha256:ecbcc0dc629576ccba4af6d54de2fd0ac83b175f3c4fccf3024c44a2d01dbc7f
+    newTag: 4.0.0@sha256:84dfd8cd27ea4b0358be81f415893cd9da9728a4f416e08da93721f54240aafb
   - name: prowlarr
     newName: ghcr.io/home-operations/prowlarr
     newTag: 3.1.0@sha256:15b68a6e69f893a3ede6fed405594d3f5d9e9d13648246a0fefbafe4fd7f595b
