@@ -37,7 +37,7 @@ spec:
         supplementalGroups:
         - 1000
       containers:
-        - image: docker.io/vaultwarden/server:1.37.5-alpine
+        - image: ghcr.io/dani-garcia/vaultwarden:1.37.5-alpine
           imagePullPolicy: IfNotPresent
           name: vaultwarden
           envFrom:

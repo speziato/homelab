@@ -5,15 +5,15 @@
 image:
   ## @param image.registry Vaultwarden image registry
   ##
-  registry: docker.io
+  registry: ghcr.io
   ## @param image.repository Vaultwarden image repository
   ##
-  repository: vaultwarden/server
+  repository: dani-garcia/vaultwarden
   ##
   ## @param image.tag Vaultwarden image tag
   ## Ref: https://hub.docker.com/r/vaultwarden/server/tags
   ##
-  # renovate: datasource=docker depName=vaultwarden/server versioning=docker
+  # renovate: datasource=docker depName=ghcr.io/dani-garcia/vaultwarden versioning=docker
   tag: "1.37.5-alpine"
   ## @param image.pullPolicy Vaultwarden image pull policy
   ## ref: https://kubernetes.io/docs/user-guide/images/#pre-pulling-images
