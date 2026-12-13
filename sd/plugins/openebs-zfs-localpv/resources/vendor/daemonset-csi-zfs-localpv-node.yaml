@@ -78,7 +78,7 @@ spec:
           securityContext:
             privileged: true
             allowPrivilegeEscalation: true
-          image: "docker.io/openebs/zfs-driver:2.11.2"
+          image: "ghcr.io/openebs/zfs-driver:2.11.2"
           imagePullPolicy: IfNotPresent
           args:
             - "--nodename=$(OPENEBS_NODE_NAME)"
