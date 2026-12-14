@@ -43,6 +43,33 @@ spec:
       hostNetwork: false
       hostPID: false
       dnsPolicy: ClusterFirst
+      initContainers: 
+        - command:
+          - sh
+          - -c
+          - chown 1000:1000 /cache && chmod 775 /cache
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          name: fix-cache-perms
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - CHOWN
+              - FOWNER
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 0
+            runAsNonRoot: false
+            runAsUser: 0
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+          - mountPath: /cache
+            name: cache
+          - mountPath: /tmp
+            name: tmp
       containers: 
         - env:
           - name: DB_DATABASE_NAME
