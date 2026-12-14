@@ -8,7 +8,7 @@ set -euo pipefail
 
 HELM_REPO_URL="oci://git.deuxfleurs.fr/deuxfleurs/charts/garage"
 # renovate: datasource=docker depName=git.deuxfleurs.fr/deuxfleurs/charts/garage
-HELM_CHART_VERSION="0.10.7"
+HELM_CHART_VERSION="0.10.8"
 NAMESPACE="garage"
 HELM_RELEASE_NAME="garage"
 # Helm chart repo: https://git.deuxfleurs.fr/Deuxfleurs/garage/src/branch/main-v2/script/helm/garage
