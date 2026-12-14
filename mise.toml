@@ -44,13 +44,14 @@ talosctl kubeconfig - > {{config_root}}/kubeconfig
 """
 
 [tasks.debug-node]
+output = "interleave"
 run = """
 #!/usr/bin/env bash
 
 kubectl debug $(kubectl get nodes -o name | head -n 1) \
   -it \
   -n kube-system \
-  --image=nicolaka/netshoot \
+  --image=ghcr.io/nicolaka/netshoot \
   --profile=sysadmin \
   -- bash
 """
