@@ -92,6 +92,7 @@ spec:
               mountPath: /tmp
           ports:
             - containerPort: 8080
+            - containerPort: 60881
 
       volumes:
         - name: config
