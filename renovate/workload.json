@@ -1,7 +1,7 @@
 {
   "kubernetes": {
     "managerFilePatterns": [
-      "/^workload/services/.+\\.ya?ml$/"
+      "/^workload/.+\\.ya?ml$/"
     ]
   },
   "packageRules": [

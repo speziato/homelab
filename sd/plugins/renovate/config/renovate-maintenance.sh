@@ -11,4 +11,6 @@ if ! git config --get filter.git-crypt-workload.smudge >/dev/null; then
   git stash pop -q
 fi
 
-mise run maintenance
+if mise tasks ls --name-only | grep -qx 'maintenance'; then
+  mise run maintenance
+fi

@@ -11,7 +11,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^(workload/services|sd/plugins)/[^/]+/mise\\.toml$/",
+        "/^(workload|sd/plugins)/[^/]+/mise\\.toml$/",
         "/MAINTENANCE\\.values\\.yaml$/"
       ],
       "matchStrings": [
@@ -25,7 +25,7 @@
       "postUpgradeTasks": {
         "commands": ["/config/renovate-maintenance.sh"],
         "workingDirTemplate": "{{{packageFileDir}}}",
-        "fileFilters": ["workload/services/**", "sd/plugins/**", "!**/secrets/**"],
+        "fileFilters": ["workload/**", "sd/plugins/**", "!**/secrets/**"],
         "executionMode": "branch",
         "installTools": {
           "mise": {}
