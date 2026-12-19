@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
 - ingress-qbittorrent-ingress.yaml
 - service-qbittorrent.yaml
+- service-qbittorrent-peer.yaml
 - statefulset-qbittorrent.yaml
