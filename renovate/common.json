@@ -11,7 +11,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^(workload|sd/plugins)/[^/]+/mise\\.toml$/",
+        "/^(workload/[^/]+|sd/plugins)/[^/]+/mise\\.toml$/",
         "/MAINTENANCE\\.values\\.yaml$/"
       ],
       "matchStrings": [
