@@ -7,12 +7,12 @@ VERSION=0.15.1
 NAMESPACE=operators
 URL="https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v${VERSION}/manifest.yaml"
 
-rm -rf resources
-mkdir -p resources/crds
+rm -rf vendor
+mkdir -p vendor/crds
 curl -sSL "${URL}" -o deploy.maintenance.yaml
-kubectl slice -f deploy.maintenance.yaml -o resources
+kubectl slice -f deploy.maintenance.yaml -o vendor
 rm -rf deploy.maintenance.yaml kustomization.yaml
-mv resources/customresourcedefinition-* resources/crds/
+mv vendor/customresourcedefinition-* vendor/crds/
 kustomize init --autodetect --recursive --namespace "${NAMESPACE}"
 kustomize build . >/dev/null || (echo "Something went wrong, check upstream for changes" >&2 && exit 1)
 """
