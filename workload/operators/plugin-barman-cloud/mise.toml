@@ -2,6 +2,7 @@
 run = """
 #!/usr/bin/env bash
 
+# renovate: datasource=github-releases depName=cloudnative-pg/plugin-barman-cloud extractVersion=^v(?<version>.+)$
 VERSION=0.15.1
 
 NAMESPACE=operators
