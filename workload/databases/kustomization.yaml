@@ -16,6 +16,6 @@ secretGenerator:
       disableNameSuffixHash: true
 images:
   - name: ghcr.io/cloudnative-pg/postgresql
-    newTag: 18-standard-trixie
-  - name: ghcr.io/tensorchord/vchord-scratch
-    newTag: pg18-v1.1.1
+    newTag: 18.7-standard-trixie
+  - name: ghcr.io/pgsty/cnpg/vchord
+    newTag: 1.5.0-18

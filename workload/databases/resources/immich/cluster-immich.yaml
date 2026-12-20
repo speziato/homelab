@@ -29,10 +29,6 @@ spec:
     extensions:
       - name: vchord
         image:
-          reference: ghcr.io/tensorchord/vchord-scratch
-        dynamic_library_path:
-          - /usr/lib/postgresql/18/lib/
-        extension_control_path:
-          - /usr/share/postgresql/18/
+          reference: ghcr.io/pgsty/cnpg/vchord
     shared_preload_libraries:
       - "vchord"

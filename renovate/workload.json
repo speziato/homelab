@@ -23,10 +23,10 @@
         "kustomize"
       ],
       "matchPackageNames": [
-        "ghcr.io/tensorchord/vchord-scratch"
+        "ghcr.io/pgsty/cnpg/vchord"
       ],
-      "versioning": "regex:^pg(?<compatibility>\\d+)-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
-      "allowedVersions": "/^pg18-v[01]\\./"
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>\\d+)$",
+      "allowedVersions": "/^1\\./"
     }
   ]
 }

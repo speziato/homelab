@@ -4,19 +4,9 @@ NS = "databases"   # fallback if a rendered Cluster has no namespace
 # initdb.database defaults to "app" in CNPG when unset
 CLUSTERS_QUERY = 'select(.kind == "Cluster" and (.apiVersion | test("^postgresql\\.cnpg\\.io/"))) | (.metadata.namespace // strenv(NS)) + " " + .metadata.name + " " + (.spec.bootstrap.initdb.database // "app")'
 
-[tasks.diff]
-description = "Show what would change across all databases"
-run = '''
-#!/usr/bin/env bash
-
-set -euo pipefail
-out=$(kustomize build .)
-# kubectl diff exits 1 when there are differences, >1 on real errors
-printf '%s\n' "$out" | kubectl diff -f - || [ $? -eq 1 ]
-'''
-
 [tasks."db:extensions"]
 description = "Per Cluster: update vchord if it lags the image, then reindex (ONLY=<cluster> to target one)"
+output = "interleave"
 run = '''
 #!/usr/bin/env bash
 
@@ -52,6 +42,7 @@ done 3< <(yq "$CLUSTERS_QUERY" "$MANIFEST")
 
 [tasks.deploy]
 description = "Apply everything, wait for each cluster, then run DB extension updates"
+output = "interleave"
 run = '''
 #!/usr/bin/env bash
 
