@@ -104,7 +104,7 @@ spec:
             value: immich-valkey
           - name: TRANSFORMERS_CACHE
             value: /cache
-          image: ghcr.io/immich-app/immich-machine-learning:v3.4.3
+          image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
