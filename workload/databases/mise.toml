@@ -6,7 +6,7 @@ CLUSTERS_QUERY = 'select(.kind == "Cluster" and (.apiVersion | test("^postgresql
 
 [tasks."db:extensions"]
 description = "Per Cluster: update vchord if it lags the image, then reindex (ONLY=<cluster> to target one)"
-output = "interleave"
+
 run = '''
 #!/usr/bin/env bash
 
