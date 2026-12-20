@@ -1,0 +1,18 @@
+# Source: immich/templates/server.yaml
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: immich-server
+  labels:
+    app.kubernetes.io/instance: immich
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: server
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
+  namespace: services
+spec:
+  accessModes:
+    - "ReadWriteMany"
+  resources:
+    requests:
+      storage: "1Gi"

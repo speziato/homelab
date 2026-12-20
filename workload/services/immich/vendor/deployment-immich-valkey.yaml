@@ -8,8 +8,8 @@ metadata:
     app.kubernetes.io/instance: immich
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: valkey
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: services
 spec:
   revisionHistoryLimit: 3
@@ -19,8 +19,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/controller: main
-      app.kubernetes.io/name: valkey
       app.kubernetes.io/instance: immich
+      app.kubernetes.io/name: valkey
   template:
     metadata:
       labels: 
@@ -65,6 +65,8 @@ spec:
               secretKeyRef:
                 key: user
                 name: immich-database
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
+            value: http://immich-machine-learning:3003
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-machine-learning:3003
           - name: REDIS_HOSTNAME

@@ -6,7 +6,7 @@ HELM_REPO_URL="oci://ghcr.io/immich-app/immich-charts/immich"
 NAMESPACE="services"
 HELM_RELEASE_NAME="immich"
 # renovate: datasource=docker depName=ghcr.io/immich-app/immich-charts/immich
-HELM_CHART_VERSION="0.13.4"
+HELM_CHART_VERSION="0.14.0"
 # Helm chart repo: https://github.com/immich-app/immich-charts/tree/main/charts/immich
 
 rm -rf vendor
