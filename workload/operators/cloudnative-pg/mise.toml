@@ -7,7 +7,7 @@ HELM_REPO_URL="https://cloudnative-pg.github.io/charts"
 HELM_REPO_NAME="cnpg"
 HELM_CHART_NAME="cloudnative-pg"
 # renovate: datasource=helm depName=cloudnative-pg registryUrl=https://cloudnative-pg.github.io/charts
-HELM_CHART_VERSION="0.29.1"
+HELM_CHART_VERSION="0.30.0"
 NAMESPACE=operators
 HELM_RELEASE_NAME=cnpg-operator
 

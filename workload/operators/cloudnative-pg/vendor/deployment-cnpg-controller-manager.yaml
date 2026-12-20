@@ -5,10 +5,10 @@ metadata:
   name: cnpg-controller-manager
   namespace: default
   labels:
-    helm.sh/chart: cloudnative-pg-0.29.1
+    helm.sh/chart: cloudnative-pg-0.30.0
     app.kubernetes.io/name: cloudnative-pg
     app.kubernetes.io/instance: cnpg-operator
-    app.kubernetes.io/version: "1.30.1"
+    app.kubernetes.io/version: "1.31.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -19,9 +19,9 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/rbac: e9ec6afd058e9ad954d3db1e921beed5402539aa8c3df63515686afb121749e1
-        checksum/config: cb0f90a7f7cf51789eb36e4210f2f5ac5916e6ae95d3d34bdcda5f2df53852f8
-        checksum/monitoring-config: 822281d8db0d412d04151403f93d78570c4c62cfeed0f65c13d2b2f9d3db66f2
+        checksum/rbac: b3f9602edd79ec047c0dae3057c7083fffc6fc708a3f6be6d55db7a947292a97
+        checksum/config: 38b42ee8c1fc5334ab062d519b79ca2bbe9b116a4716c8430a932816b3e66ef3
+        checksum/monitoring-config: c7812e11f1c449cf40c79762016c3e5d1bba14620d25a01b510e52c2a9519715
       labels:
         app.kubernetes.io/name: cloudnative-pg
         app.kubernetes.io/instance: cnpg-operator
@@ -37,14 +37,14 @@ spec:
         - /manager
         env:
         - name: OPERATOR_IMAGE_NAME
-          value: "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.1"
+          value: "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
         - name: OPERATOR_NAMESPACE
           valueFrom:
             fieldRef:
               fieldPath: metadata.namespace
         - name: MONITORING_QUERIES_CONFIGMAP
           value: "cnpg-default-monitoring"
-        image: "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.1"
+        image: "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
