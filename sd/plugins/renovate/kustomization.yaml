@@ -25,4 +25,4 @@ secretGenerator:
 images:
   - name: renovate
     newName: ghcr.io/renovatebot/renovate
-    newTag: 45.43.4@sha256:b631d9b5c4adc1eeb289040a5b08a7e17b4a750cf6445cc668dd060bd2d5db05
+    newTag: 45.44.5@sha256:67beef6bf499ef80d782013021fa468073c319ef5a8bdce524af75e3bf2a5c69
