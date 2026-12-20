@@ -6,6 +6,7 @@ resources:
 - deployment-immich-valkey.yaml
 - ingress-immich-server.yaml
 - persistentvolumeclaim-immich-machine-learning.yaml
+- persistentvolumeclaim-immich-server.yaml
 - persistentvolumeclaim-immich-valkey.yaml
 - service-immich-machine-learning.yaml
 - service-immich-server.yaml

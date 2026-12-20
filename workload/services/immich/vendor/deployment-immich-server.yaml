@@ -8,8 +8,8 @@ metadata:
     app.kubernetes.io/instance: immich
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   namespace: services
 spec:
   revisionHistoryLimit: 3
@@ -19,8 +19,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/controller: main
-      app.kubernetes.io/name: server
       app.kubernetes.io/instance: immich
+      app.kubernetes.io/name: server
   template:
     metadata:
       labels: 
@@ -65,13 +65,15 @@ spec:
               secretKeyRef:
                 key: user
                 name: immich-database
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
+            value: http://immich-machine-learning:3003
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-machine-learning:3003
           - name: IMMICH_TELEMETRY_INCLUDE
             value: all
           - name: REDIS_HOSTNAME
             value: immich-valkey
-          image: ghcr.io/immich-app/immich-server:v3.4.3
+          image: ghcr.io/immich-app/immich-server:v4.0.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
@@ -115,9 +117,14 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 1
           volumeMounts:
+          - mountPath: /cache
+            name: cache
           - mountPath: /data
             name: data
       volumes: 
+        - name: cache
+          persistentVolumeClaim:
+            claimName: immich-server
         - name: data
           persistentVolumeClaim:
             claimName: immich-library

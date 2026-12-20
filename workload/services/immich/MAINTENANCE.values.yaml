@@ -18,7 +18,7 @@ controllers:
       main:
         image:
           # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
-          tag: v3.4.3
+          tag: v4.0.0
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -59,7 +59,8 @@ immich:
       # You have to specify an existing PVC to use
       existingClaim: immich-library
   # configuration is immich-config.json converted to yaml. Ignored if existingConfiguration is set.
-  # ref: https://immich.app/docs/install/config-file/
+  # Settings set here are read-only in the web UI. They can also be set as IMMICH_CONFIG_* env vars.
+  # ref: https://docs.immich.app/install/config-file/
   #
   configuration: {}
     # trash:
@@ -109,6 +110,14 @@ server:
           image:
             repository: ghcr.io/immich-app/immich-server
             pullPolicy: IfNotPresent
+  persistence:
+    cache:
+      enabled: true
+      # Optional: to keep cached data across restarts, replace `type: emptyDir` above with:
+      type: persistentVolumeClaim
+      size: 1Gi
+      accessMode: ReadWriteMany
+      #   # storageClass: your-class
   service:
     main:
       type: LoadBalancer
@@ -167,14 +176,13 @@ machine-learning:
             TRANSFORMERS_CACHE: /cache
             HF_XET_CACHE: /cache/huggingface-xet
             MPLCONFIGDIR: /cache/matplotlib-config
-            MACHINE_LEARNING_MODEL_REVISION: v2
   persistence:
     tmp:
       type: emptyDir
     cache:
       enabled: true
-      size: 10Gi
-      # Optional: Set this to persistentVolumeClaim to avoid downloading the ML models every start.
+      # Optional: to avoid downloading the ML models on every start, replace `type: emptyDir` above with:
       type: persistentVolumeClaim
+      size: 10Gi
       accessMode: ReadWriteMany
-      # storageClass: your-class
+      #   # storageClass: your-class
