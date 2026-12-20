@@ -15,7 +15,7 @@ resources:
 - vendor/issuer-selfsigned-issuer.yaml
 - vendor/role-barman-plugin-leader-election-role.yaml
 - vendor/rolebinding-barman-plugin-leader-election-rolebinding.yaml
-- vendor/secret-plugin-barman-cloud-5fm982t42b.yaml
+- vendor/secret-plugin-barman-cloud-5kkd8f288d.yaml
 - vendor/service-barman-cloud.yaml
 - vendor/serviceaccount-plugin-barman-cloud.yaml
 namespace: operators

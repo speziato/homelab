@@ -3,7 +3,7 @@ run = """
 #!/usr/bin/env bash
 
 # renovate: datasource=github-releases depName=cloudnative-pg/plugin-barman-cloud extractVersion=^v(?<version>.+)$
-VERSION=0.15.1
+VERSION=0.16.0
 
 NAMESPACE=operators
 URL="https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v${VERSION}/manifest.yaml"
