@@ -1,0 +1,31 @@
+[tasks.diff]
+description = "Runs a kubectl diff"
+output = "interleave"
+dir = "{{cwd}}"
+run = '''
+#!/usr/bin/env bash
+kustomize build . | kubectl diff -f -
+[[ $? -lt "2" ]] || exit $? # "kubectl diff" exits with 1 if it found differences, 0 if none found, greater than 1 if actual err
+'''
+
+[tasks.deploy]
+description = "Runs a kubectl server-side apply"
+output = "interleave"
+dir = "{{cwd}}"
+run = '''
+#!/usr/bin/env bash
+mise run diff
+echo "Apply?"
+if command -v fzf >/dev/null 2>&1; then
+  choice=$(printf '%s\n' "yes" "no" | fzf --height=40% --reverse) || exit 0
+else
+  PS3="Choice: "
+  select choice in "yes" "no"; do
+    [[ -n ${choice:-} ]] && break
+  done
+fi
+
+if [[ ${choice} == "yes" ]]; then
+  kustomize build . | kubectl apply -f - --server-side
+fi
+'''
