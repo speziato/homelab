@@ -1,7 +1,7 @@
 {
- "Comments": [
-   "This Grafana dashboard is taken from https://grafana.com/grafana/dashboards/7845.",
-   "ZFS-LocalPV volumes related graphs are added."
+  "Comments": [
+    "This Grafana dashboard is taken from https://grafana.com/grafana/dashboards/7845.",
+    "ZFS-LocalPV volumes related graphs are added."
   ],
   "__inputs": [
     {
@@ -37,7 +37,9 @@
     "list": [
       {
         "builtIn": 1,
-        "datasource": "${DS_PROMETHEUS}",
+        "datasource": {
+          "type": "prometheus"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -56,7 +58,9 @@
   "panels": [
     {
       "collapsed": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -66,14 +70,17 @@
       "id": 34,
       "panels": [],
       "title": "Volume Capacity",
-      "type": "row"
+      "type": "row",
+      "targets": null
     },
     {
       "aliasColors": {},
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -115,7 +122,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "(kubelet_volume_stats_used_bytes{job=\"kubelet\",instance=~\"$node:.*\"} * 100) / kubelet_volume_stats_capacity_bytes{job=\"kubelet\",instance=~\"$node:.*\"}",
+          "expr": "(kubelet_volume_stats_used_bytes{job=\"kubelet\",node=\"$instance\"} * 100) / kubelet_volume_stats_capacity_bytes{job=\"kubelet\",node=\"$instance\"}",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "{{persistentvolumeclaim}}",
@@ -167,7 +174,9 @@
     },
     {
       "collapsed": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -177,119 +186,17 @@
       "id": 26,
       "panels": [],
       "title": "Pools",
-      "type": "row"
+      "type": "row",
+      "targets": null
     },
     {
       "aliasColors": {},
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
-      "decimals": 0,
-      "fill": 1,
-      "fillGradient": 0,
-      "gridPos": {
-        "h": 7,
-        "w": 12,
-        "x": 0,
-        "y": 9
+      "datasource": {
+        "type": "prometheus"
       },
-      "id": 19,
-      "legend": {
-        "alignAsTable": true,
-        "avg": true,
-        "current": true,
-        "max": true,
-        "min": true,
-        "rightSide": true,
-        "show": true,
-        "sideWidth": 350,
-        "total": false,
-        "values": true
-      },
-      "lines": true,
-      "linewidth": 1,
-      "links": [],
-      "nullPointMode": "null",
-      "options": {
-        "dataLinks": []
-      },
-      "percentage": false,
-      "pointradius": 5,
-      "points": false,
-      "renderer": "flot",
-      "seriesOverrides": [],
-      "spaceLength": 10,
-      "stack": false,
-      "steppedLine": false,
-      "targets": [
-        {
-          "expr": "irate(node_zfs_zpool_rtime{job=\"node-exporter\",instance=\"$node:$port\"}[5m])",
-          "format": "time_series",
-          "intervalFactor": 2,
-          "legendFormat": "{{zpool}} - read",
-          "refId": "A",
-          "step": 2,
-          "target": ""
-        },
-        {
-          "expr": "irate(node_zfs_zpool_wtime{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
-          "format": "time_series",
-          "hide": false,
-          "intervalFactor": 2,
-          "legendFormat": "{{zpool}} - write",
-          "refId": "B",
-          "step": 2,
-          "target": ""
-        }
-      ],
-      "thresholds": [],
-      "timeFrom": null,
-      "timeRegions": [],
-      "timeShift": null,
-      "title": "ZPOOL - Time",
-      "tooltip": {
-        "shared": true,
-        "sort": 2,
-        "value_type": "individual"
-      },
-      "type": "graph",
-      "xaxis": {
-        "buckets": null,
-        "mode": "time",
-        "name": null,
-        "show": true,
-        "values": []
-      },
-      "yaxes": [
-        {
-          "format": "ns",
-          "label": "",
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        },
-        {
-          "format": "short",
-          "label": null,
-          "logBase": 1,
-          "max": null,
-          "min": null,
-          "show": true
-        }
-      ],
-      "yaxis": {
-        "align": false,
-        "alignLevel": null
-      }
-    },
-    {
-      "aliasColors": {},
-      "bars": false,
-      "dashLength": 10,
-      "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -329,19 +236,19 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(node_zfs_zpool_reads{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "sum by (zpool) (rate(node_zfs_zpool_dataset_reads{instance=\"$instance\"}[$__rate_interval]))",
           "format": "time_series",
           "intervalFactor": 2,
-          "legendFormat": "{{zpool}} - reads",
+          "legendFormat": "{{zpool}} reads",
           "refId": "A",
           "step": 2,
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_zpool_writes{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "sum by (zpool) (rate(node_zfs_zpool_dataset_writes{instance=\"$instance\"}[$__rate_interval]))",
           "format": "time_series",
           "intervalFactor": 2,
-          "legendFormat": "{{zpool}} - writes",
+          "legendFormat": "{{zpool}} writes",
           "refId": "B",
           "step": 2,
           "target": ""
@@ -351,7 +258,7 @@
       "timeFrom": null,
       "timeRegions": [],
       "timeShift": null,
-      "title": "ZPOOL - Ops",
+      "title": "ZPOOL - Dataset I/O",
       "tooltip": {
         "shared": true,
         "sort": 2,
@@ -390,7 +297,9 @@
     },
     {
       "collapsed": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -400,14 +309,17 @@
       "id": 24,
       "panels": [],
       "title": "ARC",
-      "type": "row"
+      "type": "row",
+      "targets": null
     },
     {
       "aliasColors": {},
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -449,7 +361,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) / (irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) + irate(node_zfs_arc_demand_data_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])) * 100",
+          "expr": "irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) / (irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) + irate(node_zfs_arc_demand_data_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])) * 100",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "data",
@@ -458,7 +370,7 @@
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) / (irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) + irate(node_zfs_arc_demand_metadata_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])) * 100",
+          "expr": "irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) / (irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) + irate(node_zfs_arc_demand_metadata_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])) * 100",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "metadata",
@@ -513,7 +425,9 @@
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -553,7 +467,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_demand_data_hits{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "data_hits",
@@ -562,7 +476,7 @@
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_demand_metadata_hits{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "metadata_hits",
@@ -571,7 +485,7 @@
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_arc_demand_data_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_demand_data_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "data_misses",
@@ -580,7 +494,7 @@
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_arc_demand_metadata_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_demand_metadata_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "metadata_misses",
@@ -635,7 +549,9 @@
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "fill": 1,
       "fillGradient": 0,
       "gridPos": {
@@ -674,7 +590,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "node_zfs_arc_data_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_data_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -685,7 +601,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_metadata_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_metadata_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "metadata",
@@ -694,7 +610,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_anon_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_anon_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -705,7 +621,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_hdr_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_hdr_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "hdr",
@@ -714,7 +630,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_other_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_other_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "other",
@@ -766,7 +682,9 @@
     },
     {
       "collapsed": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -776,14 +694,17 @@
       "id": 22,
       "panels": [],
       "title": "ARC L2",
-      "type": "row"
+      "type": "row",
+      "targets": null
     },
     {
       "aliasColors": {},
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -825,7 +746,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) / (irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m]) + irate(node_zfs_arc_l2_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])) * 100",
+          "expr": "irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) / (irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=\"$instance\"}[5m]) + irate(node_zfs_arc_l2_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])) * 100",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "L2",
@@ -880,7 +801,9 @@
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "decimals": 0,
       "fill": 1,
       "fillGradient": 0,
@@ -920,7 +843,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_l2_hits{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "hits",
@@ -929,7 +852,7 @@
           "target": ""
         },
         {
-          "expr": "irate(node_zfs_arc_l2_misses{job=\"node-exporter\",instance=~\"$node:$port\"}[5m])",
+          "expr": "irate(node_zfs_arc_l2_misses{job=\"node-exporter\",instance=\"$instance\"}[5m])",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "misses",
@@ -984,7 +907,9 @@
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "${DS_PROMETHEUS}",
+      "datasource": {
+        "type": "prometheus"
+      },
       "fill": 1,
       "fillGradient": 0,
       "gridPos": {
@@ -1023,7 +948,7 @@
       "steppedLine": false,
       "targets": [
         {
-          "expr": "node_zfs_arc_l2_asize{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_l2_asize{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -1034,7 +959,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_l2_hdr_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_l2_hdr_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "intervalFactor": 2,
           "legendFormat": "metadata",
@@ -1043,7 +968,7 @@
           "target": ""
         },
         {
-          "expr": "node_zfs_arc_l2_size{job=\"node-exporter\",instance=~\"$node:$port\"}",
+          "expr": "node_zfs_arc_l2_size{job=\"node-exporter\",instance=\"$instance\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -1104,42 +1029,20 @@
     "list": [
       {
         "allValue": null,
-        "current": {},
-        "datasource": "${DS_PROMETHEUS}",
-        "definition": "label_values(node_exporter_build_info{job=~\"node-exporter\"}, instance)",
+        "datasource": {
+          "type": "prometheus"
+        },
+        "definition": "label_values(node_exporter_build_info{job=\"node-exporter\"}, instance)",
         "hide": 0,
         "includeAll": false,
-        "label": null,
+        "label": "Node",
         "multi": false,
-        "name": "node",
-        "options": [],
-        "query": "label_values(node_exporter_build_info{job=~\"node-exporter\"}, instance)",
+        "name": "instance",
+        "query": "label_values(node_exporter_build_info{job=\"node-exporter\"}, instance)",
         "refresh": 1,
-        "regex": "/([^:]+):.*/",
+        "regex": "",
         "skipUrlSync": false,
         "sort": 1,
-        "tagValuesQuery": "",
-        "tags": [],
-        "tagsQuery": "",
-        "type": "query",
-        "useTags": false
-      },
-      {
-        "allValue": null,
-        "current": {},
-        "datasource": "${DS_PROMETHEUS}",
-        "definition": "label_values(node_exporter_build_info{instance=~\"$node:(.*)\"}, instance)",
-        "hide": 2,
-        "includeAll": false,
-        "label": null,
-        "multi": false,
-        "name": "port",
-        "options": [],
-        "query": "label_values(node_exporter_build_info{instance=~\"$node:(.*)\"}, instance)",
-        "refresh": 1,
-        "regex": "/[^:]+:(.*)/",
-        "skipUrlSync": false,
-        "sort": 0,
         "tagValuesQuery": "",
         "tags": [],
         "tagsQuery": "",

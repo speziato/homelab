@@ -1,0 +1,4 @@
+cluster:
+  apiServer:
+    env:
+      GOMEMLIMIT: "1200MiB"

@@ -1,0 +1,6 @@
+- op: add
+  path: /spec/endpoints/0/metricRelabelings/-
+  value:
+    action: drop
+    sourceLabels: [__name__]
+    regex: apiserver_(watch_list_duration_seconds_bucket|watch_cache_read_wait_seconds_bucket|watch_events_sizes_bucket|response_sizes_bucket)

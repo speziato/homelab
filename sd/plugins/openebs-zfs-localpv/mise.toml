@@ -1,3 +1,6 @@
+[tools]
+jq = "1.8.2"
+
 [env]
 PLUGIN_NAME="openebs-zfs-localpv"
 
@@ -13,6 +16,7 @@ HELM_RELEASE_NAME="csi"
 # renovate: datasource=helm depName=zfs-localpv registryUrl=https://openebs.github.io/zfs-localpv
 HELM_CHART_VERSION="2.11.2"
 NAMESPACE=openebs
+TMP_DIR=$(mktemp -d)
 
 helm repo add ${HELM_REPO_NAME} ${HELM_REPO_URL} > /dev/null
 helm repo update > /dev/null
@@ -22,8 +26,122 @@ kubectl slice -f deploy.maintenance.yaml -o resources/vendor -q
 mkdir resources/vendor/crds
 mv resources/vendor/customresourcedefinition-* resources/vendor/crds
 rm deploy.maintenance.yaml
-curl -sSL "https://github.com/openebs/zfs-localpv/raw/refs/tags/v${HELM_CHART_VERSION}/deploy/sample/prometheus-alert.rules" -o resources/monitoring/prometheus-rules.yaml
-curl -sSL "https://github.com/openebs/zfs-localpv/raw/refs/tags/v${HELM_CHART_VERSION}/deploy/sample/grafana-dashboard.json" -o resources/monitoring/grafana-dashboard.json
+
+OUT_DIR=resources/monitoring
+curl -sSL "https://github.com/openebs/zfs-localpv/raw/refs/tags/v${HELM_CHART_VERSION}/deploy/sample/prometheus-alert.rules" -o "${OUT_DIR}/prometheus-rules.yaml"
+curl -sSL "https://github.com/openebs/zfs-localpv/raw/refs/tags/v${HELM_CHART_VERSION}/deploy/sample/grafana-dashboard.json" -o "${TMP_DIR}/grafana-dashboard.json"
+
+# edit the dashboard to use different variables - the ones in the upstream don't work properly
+
+jq '
+  # Update PromQL selectors.
+  def fix_expr:
+    if test("kubelet_") then
+      gsub(
+        "instance=~?\"\\$node(:\\$port|:\\.\\*)?\"";
+        "node=\"$instance\""
+      )
+      | gsub("instance=\"\\$node\""; "node=\"$instance\"")
+    else
+      gsub(
+        "instance=~?\"\\$node:\\$port\"";
+        "instance=\"$instance\""
+      )
+      | gsub(
+        "instance=~?\"\\$node:\\.\\*\"";
+        "instance=\"$instance\""
+      )
+    end;
+
+  # Recursively process panels, including panels inside rows.
+  def fix_panels:
+    map(
+      select(
+        ((.title // "") | test("ZPOOL.*Time"; "i")) | not
+      )
+      | if ((.title // "") | test("ZPOOL.*Ops"; "i")) then
+          .title = "ZPOOL - Dataset I/O"
+          | .targets |= (
+              to_entries
+              | map(
+                  .value + {
+                    expr: (
+                      if .key == 0 then
+                        "sum by (zpool) (rate(node_zfs_zpool_dataset_reads{instance=\"$instance\"}[$__rate_interval]))"
+                      else
+                        "sum by (zpool) (rate(node_zfs_zpool_dataset_writes{instance=\"$instance\"}[$__rate_interval]))"
+                      end
+                    ),
+                    legendFormat: (
+                      if .key == 0 then
+                        "{% raw %}{{zpool}}{% endraw %} reads"
+                      else
+                        "{% raw %}{{zpool}}{% endraw %} writes"
+                      end
+                    )
+                  }
+                )
+            )
+        else
+          .
+        end
+      | if (.panels | type) == "array" then
+          .panels |= fix_panels
+        else
+          .
+        end
+      | .targets |= (
+          if type == "array" then
+            map(
+              if (.expr? | type) == "string" then
+                .expr |= fix_expr
+              else
+                .
+              end
+            )
+          else
+            .
+          end
+        )
+    );
+
+  # Obtain the existing node variable as a template.
+  .templating.list as $old
+  | ($old[] | select(.name == "node")) as $template
+
+  # Preserve unrelated variables and replace node/port with instance.
+  | .templating.list = (
+      [$old[] | select(.name != "node" and .name != "port")]
+      +
+      [
+        ($template
+          | .name = "instance"
+          | .label = "Node"
+          | .type = "query"
+          | .hide = 0
+          | .multi = false
+          | .includeAll = false
+          | .allValue = null
+          | .refresh = 1
+          | .query = "label_values(node_exporter_build_info{job=\"node-exporter\"}, instance)"
+          | .definition = "label_values(node_exporter_build_info{job=\"node-exporter\"}, instance)"
+          | .regex = ""
+          | del(.current, .options)
+        )
+      ]
+    )
+  
+  | .panels |= fix_panels
+  | walk(
+    if type == "object" and .datasource? == "${DS_PROMETHEUS}" then
+      .datasource = {
+        "type": "prometheus"
+      }
+    else
+      .
+    end
+  )
+' "${TMP_DIR}/grafana-dashboard.json" > "${OUT_DIR}/grafana-dashboard.json"
 
 # add prom rule schema at the top of the file, for vscode's sake
 sed -i '1s#^#\# yaml-language-server: \$schema=https://raw.githubusercontent.com/speziato/homelab/main/schemas/monitoring.coreos.com/prometheusrule_v1.json\n#' resources/monitoring/prometheus-rules.yaml

@@ -147,6 +147,7 @@ spec:
       patches:
         - path: ./patches/dr/default-backuplocation.yaml
         - path: ./patches/dr/delete-full-schedule.yaml
+        - path: ./patches/ingress-haproxy/lower-provisioned-backends.yaml
         - path: ./patches/monitoring/namespace.yaml
         - path: ./patches/monitoring/no-etcd-pki.yaml
         - path: ./patches/monitoring/grafana-sizing.yaml
@@ -156,6 +157,12 @@ spec:
             version: v1
             kind: DaemonSet
             name: node-exporter
+        - path: ./patches/monitoring/servicemonitor-kube-apiserver-drop-labels.yaml
+          target:
+            kind: ServiceMonitor
+            version: v1
+            group: monitoring.coreos.com
+            name: kube-apiserver
         - patch: |
             apiVersion: monitoring.coreos.com/v1
             kind: ServiceMonitor

@@ -25,6 +25,7 @@ talosctl gen config $CLUSTER_NAME https://$CONTROL_PLANE_IP:6443 \
     --config-patch @{{config_root}}/patches/install-disk.yaml \
     --config-patch @{{config_root}}/patches/install-image.yaml \
     --config-patch @{{config_root}}/patches/zfs-kernel-module.yaml \
+    --config-patch @{{config_root}}/patches/lower-apiserver-ram.yaml \
     --output-types controlplane,talosconfig
 
 talosctl config context $CLUSTER_NAME --talosconfig {{config_root}}/talosconfig
