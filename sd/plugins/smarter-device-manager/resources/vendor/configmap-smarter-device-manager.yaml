@@ -7,3 +7,5 @@ data:
   conf.yaml: |
     - devicematch: ^*tun$
       nummaxdevices: 20
+    - devicematch: ^zfs$
+      nummaxdevices: 1

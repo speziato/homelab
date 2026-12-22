@@ -215,5 +215,7 @@ spec:
         folder: ./plugins/sd-headlamp
       - name: hwmon-dashboard
         folder: ./plugins/hwmon-dashboard
+      - name: zfs-exporter
+        folder: ./plugins/zfs-exporter
       # - name: opentofu-state
       #   folder: ./plugins/opentofu-state

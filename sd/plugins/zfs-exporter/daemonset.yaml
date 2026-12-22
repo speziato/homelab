@@ -1,0 +1,82 @@
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: zfs-exporter
+  labels:
+    app.kubernetes.io/name: zfs-exporter
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: zfs-exporter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: zfs-exporter
+    spec:
+      automountServiceAccountToken: false
+
+      # Restrict to nodes with ZFS.
+      nodeSelector:
+        openebs.io/zpool: zfs-pool
+
+      containers:
+        - name: exporter
+          image: pdf/zfs_exporter
+          args:
+            - --collector.pool
+            - --no-collector.dataset-filesystem
+            - --no-collector.dataset-snapshot
+            - --no-collector.dataset-volume
+            - --properties.pool=allocated,capacity,dedupratio,expandsize,fragmentation,free,freeing,health,leaked,readonly,size
+            - --deadline=5s
+            - --web.listen-address=:9134
+
+          ports:
+            - name: metrics
+              containerPort: 9134
+              protocol: TCP
+
+          resources:
+            requests:
+              smarter-devices/zfs: 1
+            limits:
+              smarter-devices/zfs: 1
+
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - SYS_CHROOT
+                - SETUID
+                - SETGID
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: metrics
+            initialDelaySeconds: 15
+            periodSeconds: 30
+
+          volumeMounts:
+            - name: host-root
+              mountPath: /host
+              readOnly: true
+              mountPropagation: HostToContainer
+
+      volumes:
+        - name: host-root
+          hostPath:
+            path: /
+            type: Directory

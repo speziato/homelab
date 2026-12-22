@@ -14,6 +14,8 @@ image:
 config:
   - devicematch: ^*tun$
     nummaxdevices: 20
+  - devicematch: ^zfs$
+    nummaxdevices: 1
 #   - devicematch: ^gpiomem$
 #     nummaxdevices: 40
 #   - devicematch: ^gpiochip[0-9]*$

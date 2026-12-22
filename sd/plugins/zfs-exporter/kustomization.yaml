@@ -1,0 +1,22 @@
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+
+resources:
+  - daemonset.yaml
+  - service.yaml
+  - servicemonitor.yaml
+
+configMapGenerator:
+  - name: zfs-pools-dashboard
+    files:
+      - zfs-pools-dashboard.json
+    options:
+      labels:
+        grafana-sighup-dashboard: "default"
+
+images:
+  - name: pdf/zfs_exporter
+    newName: ghcr.io/pdf/zfs_exporter
+    newTag: v2

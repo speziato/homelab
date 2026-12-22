@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: zfs-exporter
+spec:
+  namespaceSelector:
+    matchNames:
+      - monitoring
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: zfs-exporter
+
+  endpoints:
+    - port: metrics
+      interval: 60s
+      scrapeTimeout: 10s
+
+      # Use the Kubernetes node name as the Prometheus instance label.
+      relabelings:
+        - sourceLabels:
+            - __meta_kubernetes_pod_node_name
+          targetLabel: instance
