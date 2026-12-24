@@ -6,10 +6,10 @@ metadata:
   namespace: default
   labels:
     app.kubernetes.io/component: vaultwarden
-    helm.sh/chart: vaultwarden-0.46.4
+    helm.sh/chart: vaultwarden-0.46.5
     app.kubernetes.io/name: vaultwarden
     app.kubernetes.io/instance: vaultwarden
-    app.kubernetes.io/version: "1.37.5"
+    app.kubernetes.io/version: "1.38.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -28,8 +28,8 @@ spec:
         app.kubernetes.io/name: vaultwarden
         app.kubernetes.io/instance: vaultwarden
       annotations:
-        checksum/config: d1584c3c0b50d086e2d7a606e2b33fc12b22add3
-        checksum/secret: 2594deae2244ae806f2dc4da9e99809877ca194d
+        checksum/config: f2e0db20ad3af72e6f62925a2c94fc77352a2399
+        checksum/secret: c129a8b09c6fedc02537ac0753b991b8587377f3
     spec:
       
       securityContext:
