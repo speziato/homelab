@@ -45,7 +45,7 @@ images:
     newTag: 3.2.1@sha256:7c632a95c5a5d131c7df5a448eb022b7d4c0634836bea2196efae24fbdce16dc
   - name: qbittorrent
     newName: ghcr.io/home-operations/qbittorrent
-    newTag: 5.3.1@sha256:fcdbc4ac4a66d8c205ac67e4fe1b578158aaee0a50369c3d04918977f4f359c4
+    newTag: 5.3.2@sha256:521b3d7d413eef94113ae9fde15c7589fc83480754a279d2da87d45b4d8b53f3
   - name: radarr
     newName: ghcr.io/home-operations/radarr
     newTag: 7.1.1@sha256:413f77b7d1620fab6cf6910f1872d86326d0f18bb6eef9c5c98cdbb497670a2c
