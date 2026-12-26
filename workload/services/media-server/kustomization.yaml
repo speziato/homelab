@@ -48,7 +48,7 @@ images:
     newTag: 5.3.1@sha256:fcdbc4ac4a66d8c205ac67e4fe1b578158aaee0a50369c3d04918977f4f359c4
   - name: radarr
     newName: ghcr.io/home-operations/radarr
-    newTag: 7.1.1@sha256:413f77b7d1620fab6cf6910f1872d86326d0f18bb6eef9c5c98cdbb497670a2c
+    newTag: 7.1.2@sha256:ea10683a300bada07014f0aced845487aeef8b0956e179b9a183bcfcb7c9ef73
   - name: sonarr
     newName: ghcr.io/home-operations/sonarr
     newTag: 5.0.0@sha256:fe7ae20ae8230a13bf1cc6998cc322fbbc7c58b1fb898bf73e8beda7c98f8843
