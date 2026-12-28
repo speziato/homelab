@@ -13,7 +13,7 @@ output = "prefix"
 
 [vars]
 KUBE_VERSION="1.36.5"
-TALOS_VERSION="1.14.9"
+TALOS_VERSION="1.15.0"
 
 [tools]
 dyff = "1.12.0"

@@ -1,0 +1,11 @@
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+# The installer describes the source of the installation.
+installer:
+  image: factory.talos.dev/metal-installer/b544cd30acb72c66c4d9944718e4eae7047f3009e06e1ca8bffb4b85d8cb868e:v1.15.0
+# The provisioning describes how the installation disk should be provisioned.
+provisioning:
+  # Matches disks to initialize as physical volumes.
+  diskSelector:
+    match: disk.dev_path == "/dev/sda" # CEL expression matching a disk.
+  wipe: true # Indicates if the installation disk should be wiped at installation time.

@@ -1,0 +1,5 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  openebs.io/zpool: zfs-pool
+  speziato.dev/test: value
