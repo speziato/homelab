@@ -51,4 +51,4 @@ images:
     newTag: 7.1.2@sha256:ea10683a300bada07014f0aced845487aeef8b0956e179b9a183bcfcb7c9ef73
   - name: sonarr
     newName: ghcr.io/home-operations/sonarr
-    newTag: 5.0.0@sha256:fe7ae20ae8230a13bf1cc6998cc322fbbc7c58b1fb898bf73e8beda7c98f8843
+    newTag: 5.0.0@sha256:9a52797ff6fab7948b1b36bb11873d118b48484100d7f8e512f71db742965fcf
