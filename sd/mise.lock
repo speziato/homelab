@@ -3,160 +3,157 @@
 lockfile_version = 4
 
 [[tools.furyctl]]
-version = "0.36.2"
+version = "0.36.3"
 backend = "github:sighupio/furyctl"
-specifiers = ["0.36.2"]
-unsupported_platforms = ["windows-x64"]
+specifiers = ["0.36.3"]
 
 [tools.furyctl."platforms.linux-arm64"]
-checksum = "sha256:13421c548bf4283082c7342adb702d123a2b67c5d9777e5aa7cd33e7a0229b73"
+checksum = "sha256:9c5514b046972d9be070d7121a23e0ea292f4d6f11de3bd6f699ee1264cf6276"
 checksum_source = "mise-versions"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249126"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915141"
 
 [tools.furyctl."platforms.linux-arm64-musl"]
-checksum = "sha256:13421c548bf4283082c7342adb702d123a2b67c5d9777e5aa7cd33e7a0229b73"
+checksum = "sha256:9c5514b046972d9be070d7121a23e0ea292f4d6f11de3bd6f699ee1264cf6276"
 checksum_source = "mise-versions"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249126"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915141"
 
 [tools.furyctl."platforms.linux-x64"]
-checksum = "sha256:231683fc295435fd4ae15b26ebf193c35aa78f62ecef274544cc504f9800118d"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249129"
+checksum = "sha256:2642eb5d804cbe02db06068b2f801d25440f9e6cb4339bcfdeffa905ce1131e8"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915126"
 
 [tools.furyctl."platforms.linux-x64-musl"]
-checksum = "sha256:231683fc295435fd4ae15b26ebf193c35aa78f62ecef274544cc504f9800118d"
+checksum = "sha256:2642eb5d804cbe02db06068b2f801d25440f9e6cb4339bcfdeffa905ce1131e8"
 checksum_source = "mise-versions"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249129"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915126"
 
 [tools.furyctl."platforms.macos-arm64"]
-checksum = "sha256:e15ddcd4254729fa2e0ce5c5e754a6e8716a23da78cafc7f172f538aa51ea245"
+checksum = "sha256:ad1d65f0566dcdcd7584d2a62af071f51e6b5ec81f7146c7808512c19f8f4e48"
 checksum_source = "mise-versions"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249120"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915125"
 
 [tools.furyctl."platforms.macos-x64"]
-checksum = "sha256:94ea33fb8318b274948b75554724e34bc6b43c10c4a925f470f6eb47dd58c4ea"
+checksum = "sha256:9b9d845dc4dcb48c411738e420873ea21b36d7365dec6edf39f01fc7647bbdb8"
 checksum_source = "mise-versions"
-url = "https://github.com/sighupio/furyctl/releases/download/v0.36.2/furyctl-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/796249119"
+url = "https://github.com/sighupio/furyctl/releases/download/v0.36.3/furyctl-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/sighupio/furyctl/releases/assets/854915134"
 
 [[tools."http:garage"]]
-version = "2.5.0"
+version = "2.6.0"
 backend = "http:garage"
-specifiers = ["2.5.0"]
+specifiers = ["2.6.0"]
 
 [tools."http:garage".options]
 rename_exe = "garage"
 
 [tools."http:garage"."platforms.linux-arm64"]
-checksum = "sha256:69b6040cef428b993500c17dd0d0c1240acf2f3f667b9b05ceba4b9660db4e8c"
-url = "https://garagehq.deuxfleurs.fr/_releases/v2.5.0/aarch64-unknown-linux-musl/garage"
+checksum = "sha256:529903efab83da4a0284e66891edcec6491af26e2dacca148f860245d39e7ff4"
+url = "https://garagehq.deuxfleurs.fr/_releases/v2.6.0/aarch64-unknown-linux-musl/garage"
 
 [tools."http:garage"."platforms.linux-arm64-musl"]
-checksum = "sha256:69b6040cef428b993500c17dd0d0c1240acf2f3f667b9b05ceba4b9660db4e8c"
-url = "https://garagehq.deuxfleurs.fr/_releases/v2.5.0/aarch64-unknown-linux-musl/garage"
+checksum = "sha256:529903efab83da4a0284e66891edcec6491af26e2dacca148f860245d39e7ff4"
+url = "https://garagehq.deuxfleurs.fr/_releases/v2.6.0/aarch64-unknown-linux-musl/garage"
 
 [tools."http:garage"."platforms.linux-x64"]
-checksum = "sha256:2ff667286217cd73ebcb1c03af993822365000441dfe31a80cb64c5189a9dea8"
-url = "https://garagehq.deuxfleurs.fr/_releases/v2.5.0/x86_64-unknown-linux-musl/garage"
+checksum = "blake3:cf5ac028400843dd1540bfc71deb4646f8669060a1733d5c53ce1d551b73a377"
+url = "https://garagehq.deuxfleurs.fr/_releases/v2.6.0/x86_64-unknown-linux-musl/garage"
 
 [tools."http:garage"."platforms.linux-x64-musl"]
-checksum = "sha256:2ff667286217cd73ebcb1c03af993822365000441dfe31a80cb64c5189a9dea8"
-url = "https://garagehq.deuxfleurs.fr/_releases/v2.5.0/x86_64-unknown-linux-musl/garage"
+checksum = "sha256:c270bd65431ca32f0b0d5df23bab71e3b64a08517fdf9037968f146ed17c51c7"
+url = "https://garagehq.deuxfleurs.fr/_releases/v2.6.0/x86_64-unknown-linux-musl/garage"
 
 [[tools.kapp]]
-version = "0.66.1"
+version = "0.66.3"
 backend = "aqua:carvel-dev/kapp"
-specifiers = ["0.66.1"]
+specifiers = ["0.66.3"]
 
 [tools.kapp."platforms.linux-arm64"]
-checksum = "sha256:d64989caa229a3427376de44bf2e739e4631a21f69d2968758d01c903c004fe0"
+checksum = "sha256:abe8120683ca8f59d7b8b4ddb65398431f8a71d0e0a5934351371fe02c7c8d85"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-linux-arm64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767410"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-linux-arm64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651517"
 
 [tools.kapp."platforms.linux-arm64-musl"]
-checksum = "sha256:d64989caa229a3427376de44bf2e739e4631a21f69d2968758d01c903c004fe0"
+checksum = "sha256:abe8120683ca8f59d7b8b4ddb65398431f8a71d0e0a5934351371fe02c7c8d85"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-linux-arm64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767410"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-linux-arm64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651517"
 
 [tools.kapp."platforms.linux-x64"]
-checksum = "sha256:af3a5051fdaacc477528f288a45516811bcc8b35c67ba68c04c95a7543daba2e"
-checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-linux-amd64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767414"
+checksum = "sha256:b115e720875b6cb660922bfc7b5f29cc63a70e2847b457d0c8c7dc435130d1eb"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-linux-amd64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651516"
 
 [tools.kapp."platforms.linux-x64-musl"]
-checksum = "sha256:af3a5051fdaacc477528f288a45516811bcc8b35c67ba68c04c95a7543daba2e"
+checksum = "sha256:b115e720875b6cb660922bfc7b5f29cc63a70e2847b457d0c8c7dc435130d1eb"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-linux-amd64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767414"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-linux-amd64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651516"
 
 [tools.kapp."platforms.macos-arm64"]
-checksum = "sha256:42a508769f0c3d2bef48c5d82028d5ad41632fdea10bafb348a16d12ca23c613"
+checksum = "sha256:aff52d7e503ccda0fdff355dee96094bd20620b3f064840ebcfae428dd362f93"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-darwin-arm64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767412"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-darwin-arm64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651519"
 
 [tools.kapp."platforms.macos-x64"]
-checksum = "sha256:07d8bca1556e0cb3355a82f11a4a1aadfd676795ee407b30f4c99d3d0594e963"
+checksum = "sha256:a9193ea7251f309082fe32f4763689ddc04cee5e00d5a61d6a9fe5ae99b23d9a"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-darwin-amd64"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767570"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-darwin-amd64"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651518"
 
 [tools.kapp."platforms.windows-x64"]
-checksum = "sha256:c7d7f99ed4691996a73e08fd803bd4626ca3d1bb6623fe4971e9964aa75ae4c9"
+checksum = "sha256:4331be7cab44e0b8497ee51e45f859ea4460da26685d8031417c8af9ef83a761"
 checksum_source = "mise-versions"
-url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.1/kapp-windows-amd64.exe"
-url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/636767411"
+url = "https://github.com/carvel-dev/kapp/releases/download/v0.66.3/kapp-windows-amd64.exe"
+url_api = "https://api.github.com/repos/carvel-dev/kapp/releases/assets/830651864"
 
 [[tools.velero]]
-version = "1.18.4"
+version = "1.19.0"
 backend = "aqua:velero-io/velero"
-specifiers = ["1.18.4"]
+specifiers = ["1.19.0"]
 
 [tools.velero."platforms.linux-arm64"]
-checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
+checksum = "sha256:bd713bd4f616f47f18f1dad9ee85728e1158a95b213ca21356319401a4a8893e"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781875644"
 
 [tools.velero."platforms.linux-arm64-musl"]
-checksum = "sha256:c323275f9853493ad302ce1697c3bf98e9ad062397941136aaa809c516d673cc"
+checksum = "sha256:bd713bd4f616f47f18f1dad9ee85728e1158a95b213ca21356319401a4a8893e"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594659961"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781875644"
 
 [tools.velero."platforms.linux-x64"]
-checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
-checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
+checksum = "sha256:048d6965f152e9fe3e39e290caa3e8297009eaaa071946ff414417de20281ffe"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781896390"
 
 [tools.velero."platforms.linux-x64-musl"]
-checksum = "sha256:e520c17d8997e1c9d0a28ae013592e4473ca3bd82cb3acd132e51286263f74bf"
+checksum = "sha256:048d6965f152e9fe3e39e290caa3e8297009eaaa071946ff414417de20281ffe"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594671792"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781896390"
 
 [tools.velero."platforms.macos-arm64"]
-checksum = "sha256:e51ce875fb3e47996b0b425edefff72f4106ad891b4e6577c21bda20c41f27c3"
+checksum = "sha256:fb76e79df2baa07b8094454383e0ffd96215ca9faa93cd3486e4ee8d83c0f052"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594668299"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781881654"
 
 [tools.velero."platforms.macos-x64"]
-checksum = "sha256:b9e13510a2d55f80bd8ec0775cbcb0959214210688e6958b6c09da0d961c7d6a"
+checksum = "sha256:83071b950b1814f35fd502ecdff0805bdbb1e0246849684c2e2bea911869987d"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663669"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781881048"
 
 [tools.velero."platforms.windows-x64"]
-checksum = "sha256:13a06e9b4772e2a3d7ba75df5f7190a9021c46d48d7ba057cf8df9db3bfad73f"
+checksum = "sha256:998a41ea4bd3b731e919e21d20752c3d3549e1cd345e2164a5338aeac598485e"
 checksum_source = "mise-versions"
-url = "https://github.com/velero-io/velero/releases/download/v1.18.4/velero-v1.18.4-windows-amd64.tar.gz"
-url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/594663915"
+url = "https://github.com/velero-io/velero/releases/download/v1.19.0/velero-v1.19.0-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/velero-io/velero/releases/assets/781889771"
